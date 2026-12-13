@@ -35,10 +35,10 @@ def search_restaurants(cuisine: str) -> str:
     return json.dumps(found)
 
 
-def get_menu(restaurant: str) -> str:
+def get_menu(name: str) -> str:
     """Return whether a restaurant is open now, and its menu."""
-    is_open = RESTAURANTS.get(restaurant, {}).get("open", False)
-    return json.dumps({"restaurant": restaurant, "open": is_open, "menu": MENUS.get(restaurant, [])})
+    is_open = RESTAURANTS.get(name, {}).get("open", False)
+    return json.dumps({"restaurant": name, "open": is_open, "menu": MENUS.get(name, [])})
 
 
 def place_order(restaurant: str, item: str) -> str:
@@ -51,19 +51,13 @@ def place_order(restaurant: str, item: str) -> str:
         return json.dumps({"error": f"{item} is not on the menu at {restaurant}"})
     return json.dumps({"order_id": "QB-2002", "restaurant": restaurant, "item": item})
 
-        
 
 def track_order(order_id: str) -> str:
     """Return the delivery status of an order."""
     return json.dumps({"order_id": order_id, "status": ORDERS.get(order_id, "Order not found")})
 
 
-TOOLS = {
-    "search_restaurants": search_restaurants,
-    "get_menu": get_menu,
-    "place_order": place_order,
-    "track_order": track_order
-}
+TOOLS = {"search_restaurants": search_restaurants, "get_menu": get_menu, "place_order": place_order, "track_order": track_order}
 
 
 def schema(name, description, **params):
